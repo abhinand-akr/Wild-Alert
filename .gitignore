@@ -33,3 +33,6 @@ coverage/
 
 # Vite
 vite.config.js.timestamp-*.mjs
+# Backend uploads and local data
+uploads/
+data/
