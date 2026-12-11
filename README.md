@@ -41,87 +41,43 @@ A full-stack MERN application that detects dangerous wildlife from uploaded vide
 * Google Gemini AI
 * Cloudinary
 
-## 📁 Project Structure
+## 📁 Repository Structure
+
+This repository contains the **React frontend** of Wild Alert.
 
 ```text
-wild-alert-mern/
-├── backend/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── config/
-│   ├── index.js
-│   └── package.json
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── context/
-│   │   └── api/
-│   ├── public/
-│   └── package.json
-│
-├── .gitignore
-└── README.md
+wild-alert/
+├── src/
+│   ├── api/            # Axios instance with JWT interceptor
+│   ├── components/     # Navbar, Sidebar, AlertBanner, ProtectedRoute
+│   ├── context/        # AuthContext, SocketContext (Socket.io client)
+│   └── pages/
+│       ├── auth/       # Login, Register, ForgotPassword, PendingApproval
+│       ├── user/       # Dashboard, UploadVideo, AiChat, EmergencyContacts, Chat, Notifications, Feedback, Profile
+│       └── admin/      # Dashboard, ManageUsers, UploadHistory, ManageEmergency, SendNotifications, SystemConfig, ViewFeedback, Chat
+├── .env.example
+├── vercel.json
+└── package.json
 ```
 
-## ⚙️ Installation
+> **Backend:** The Node.js + Express + MongoDB API (YOLOv8 detection, Socket.io, JWT auth, Gemini, Cloudinary) lives in a separate repository: _add link here_.
 
-### 1. Clone the repository
-
-```bash
-git clone <your-repository-url>
-cd wild-alert-mern
-```
-
-### 2. Install dependencies
-
-**Backend:**
+## ⚙️ Running the Frontend
 
 ```bash
-cd backend
+git clone https://github.com/abhinand-akr/Wild-Alert.git
+cd Wild-Alert
 npm install
-```
-
-**Frontend:**
-
-```bash
-cd ../frontend
-npm install
-```
-
-### 3. Configure environment variables
-
-Create a `.env` file in the backend directory:
-
-```env
-PORT=5000
-MONGO_URI=your-mongodb-connection-string
-JWT_SECRET=your-jwt-secret
-GEMINI_API_KEY=your-gemini-api-key
-CLOUDINARY_CLOUD_NAME=your-cloud-name
-CLOUDINARY_API_KEY=your-api-key
-CLOUDINARY_API_SECRET=your-api-secret
-FRONTEND_URL=http://localhost:3001
-```
-
-### 4. Run the application
-
-**Backend:**
-
-```bash
-cd backend
+cp .env.example .env
 npm run dev
 ```
 
-**Frontend:**
+### Environment variables
 
-```bash
-cd frontend
-npm run dev
-```
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Backend API URL. Leave empty in development to use the Vite proxy (`/api`). |
+| `VITE_SOCKET_URL` | Socket.io server URL. Leave empty in development to use the same origin. |
 
 ## 🔒 Security
 
