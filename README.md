@@ -37,42 +37,78 @@ A full-stack MERN application that detects dangerous wildlife from uploaded vide
 
 ### AI & Services
 
-* YOLOv8
+* YOLOv8 (external detection API)
 * Google Gemini AI
-* Cloudinary
 
-## 📁 Repository Structure
-
-This repository contains the **React frontend** of Wild Alert.
+## 📁 Project Structure
 
 ```text
-wild-alert/
-├── src/
-│   ├── api/            # Axios instance with JWT interceptor
-│   ├── components/     # Navbar, Sidebar, AlertBanner, ProtectedRoute
-│   ├── context/        # AuthContext, SocketContext (Socket.io client)
-│   └── pages/
-│       ├── auth/       # Login, Register, ForgotPassword, PendingApproval
-│       ├── user/       # Dashboard, UploadVideo, AiChat, EmergencyContacts, Chat, Notifications, Feedback, Profile
-│       └── admin/      # Dashboard, ManageUsers, UploadHistory, ManageEmergency, SendNotifications, SystemConfig, ViewFeedback, Chat
-├── .env.example
-├── vercel.json
-└── package.json
+Wild-Alert/
+├── backend/                 # Node.js + Express + MongoDB API
+│   ├── config/              # MongoDB connection
+│   ├── controllers/         # auth, users, detection, AI, chat, emergency, feedback, notifications, config
+│   ├── middleware/          # JWT auth + role checks, Multer video uploads
+│   ├── models/              # User, Detection, ChatMessage, EmergencyContact, Notification, Feedback, Config
+│   ├── routes/              # REST API routes under /api
+│   ├── seed.js              # Seeds admin user and default config
+│   └── index.js             # Express + Socket.io server
+│
+├── src/                     # React frontend (Vite)
+│   ├── api/                 # Axios instance with JWT interceptor
+│   ├── components/          # Navbar, Sidebar, AlertBanner, ProtectedRoute
+│   ├── context/             # AuthContext, SocketContext
+│   └── pages/               # auth/, user/, admin/
+│
+├── .env.example             # Frontend environment variables
+└── package.json             # Frontend
 ```
 
-> **Backend:** The Node.js + Express + MongoDB API (YOLOv8 detection, Socket.io, JWT auth, Gemini, Cloudinary) lives in a separate repository: _add link here_.
+> **Detection service:** Video analysis is done by a separate YOLOv8 service that exposes a `POST /detect` endpoint. The backend sends uploaded videos to it. Its URL is stored in the app config (default `http://localhost:8000`) and admins can change it from **System Config**.
 
-## ⚙️ Running the Frontend
+## ⚙️ Installation
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/abhinand-akr/Wild-Alert.git
 cd Wild-Alert
+```
+
+### 2. Backend
+
+```bash
+cd backend
+npm install
+```
+
+Create `backend/.env`:
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/wild_alert
+JWT_SECRET=your-jwt-secret
+GEMINI_API_KEY=your-gemini-api-key
+FRONTEND_URL=http://localhost:3000
+ADMIN_EMAIL=admin@wildalert.com
+ADMIN_PASSWORD=choose-a-strong-password
+```
+
+Seed the admin user and default config, then start the server:
+
+```bash
+node seed.js
+npm run dev
+```
+
+### 3. Frontend
+
+In a new terminal, from the project root:
+
+```bash
 npm install
 cp .env.example .env
 npm run dev
 ```
-
-### Environment variables
 
 | Variable | Description |
 |---|---|
